@@ -13,10 +13,17 @@
                 </a>
             </aside>
             {% if post.published_date %}
-            <hr/>
-            <time class="date">
-                {{ post.published_date }}
-            </time>
+                <hr/>
+                <div class="date">
+                    {{ post.published_date }}
+                </div>
+
+                {% else %}
+                <form method="post" action="{% url 'post_publish' pk=post.pk %}" >
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary">Publish</button>
+                </form>
+
             {% endif %}
 
         </article>

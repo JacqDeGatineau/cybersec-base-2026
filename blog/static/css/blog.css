@@ -70,3 +70,16 @@ button:hover, a:hover {
 
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid var(--ink); padding: 4px 8px; text-align: left; }
+
+#logout {
+    font-family: 'Lobster', cursive;
+
+}
+
+small a,
+small a:hover,
+small a:visited {
+    font-size: 15pt;
+    color: #ffffff;
+    text-decoration: none;
+}
