@@ -9,11 +9,10 @@
 body {
   background: var(--bg);
   color: var(--ink);
-  /* The raw-terminal variant. For the plainer flavor swap to: system-ui, Arial, sans-serif */
   font-family: ui-monospace, "SF Mono", "Courier New", monospace;
-  font-size: 1rem;            /* never below 16px, mono reads slower at small sizes */
+  font-size: 1rem;
   line-height: 1.45;
-  margin: 22px;                /* keep browser-default margin energy, do not reset to 0 */
+  margin: 22px;
 }
 
 article {
@@ -36,14 +35,13 @@ h1, h2, h3 {
 
 a {
   color: var(--link);
-  text-decoration: none; /* removing underlines is the first step away from brutalism */
-
+  text-decoration: none; 
 }
 
 button, input, select, textarea, .card, table {
   border: var(--rule);
-  border-radius: 0;           /* no rounded corners, anywhere */
-  box-shadow: none;           /* shadows are the first thing brutalism deletes */
+  border-radius: 0;
+  box-shadow: none; 
   background: var(--bg);
   color: var(--ink);
 }
@@ -54,32 +52,38 @@ button, input, select, textarea, .card, table {
 }
 
 button {
-  font: inherit;              /* buttons default to the OS UI font, force the page font */
+  font: inherit;
   padding: 0.5rem 1.25rem;
   text-transform: uppercase;
   cursor: pointer;
 }
 button:hover, a:hover {
   background: #ff99d8;
-  color: var(--bg);           /* hover = hard inversion, no transitions, no easing */
+  color: var(--bg); 
 }
+
+
 :focus-visible {
   outline: 3px solid var(--ink);
-  outline-offset: 2px;        /* a raw border is the most on-brand focus style there is */
+  outline-offset: 2px;
+}
+
+.header-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;}
+
+.logout {
+  border: none;
 }
 
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid var(--ink); padding: 4px 8px; text-align: left; }
 
-#logout {
-    font-family: 'Lobster', cursive;
-
-}
-
-small a,
-small a:hover,
-small a:visited {
-    font-size: 15pt;
-    color: #ffffff;
-    text-decoration: none;
-}

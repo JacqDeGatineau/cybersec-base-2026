@@ -8,21 +8,44 @@
     </head>
     <body>
         <header class="page-header">
-            <div class="container">
+            <div class="container header-bar">
             {% if user.is_authenticated %}
+            <div class="header-row">
+                <div>
                 <a href="{% url 'post_new' %}" class="top-menu">
                     {% include './icons/file-earmark-plus.svg' %}
                 </a>
                 <a href="{% url 'post_draft_list' %}" class="top-menu">{% include './icons/pencil-fill.svg' %}</a>
-                <p id="logout" class="top-menu">Hello {{ user.username }} <small><a href="{% url 'logout' %}">(Log out)</a></small></p>
-            {% else %}
-                <a href="{% url 'login' %}" class="top-menu">{% include './icons/lock-fill.svg' %}</a>
+                </div>
+                <form method="get" action="{% url 'post_search' %}">
+                        <input type="search" id="site-search" name="q" placeholder="search" />
+                </form>
+            </div>
+            <div class="header-row">
+                <p>hello {{ user.username }} </p>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="logout" >Log out</button>
+                </form>
+                
+            </div>
 
+            {% else %}
+            <div class="header-row">
+                <a href="{% url 'login' %}" class="top-menu">{% include './icons/lock-fill.svg' %}</a>
+                <form method="get" action="{% url 'post_search' %}">
+                    <input type="search" id="site-search" name="q" placeholder="search" />
+                </form>
+            </div>
             {% endif %}
-                <h1><a href="/">Django Girls Blog</a></h1>
+
+                <div class="header-row"> 
+                    <h1><a href="/">Django Girls Blog</a></h1>
+                </div>
             </div>
         </header>
         <main class="container">
+
             <div class="row">
                 <div class="col">
                 {% block content %}
@@ -30,5 +53,6 @@
                 </div>
             </div>
         </main>
+
     </body>
 </html>
