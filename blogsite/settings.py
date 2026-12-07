@@ -42,13 +42,15 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'blog',
-    'axes',
+    #'axes',
     ]
 
+"""
 AUTHENTICATION_BACKENDS = [
      'axes.backends.AxesStandaloneBackend',
      'django.contrib.auth.backends.ModelBackend',
 ]
+"""
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -58,7 +60,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'axes.middleware.AxesMiddleware'
+    #'axes.middleware.AxesMiddleware'
 ]
 
 ROOT_URLCONF = 'blogsite.urls'
@@ -136,6 +138,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_REDIRECT_URL = '/'
 
+"""
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
@@ -154,3 +157,4 @@ LOGGING = {
         },
     },
 }
+"""
