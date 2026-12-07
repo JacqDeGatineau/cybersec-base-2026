@@ -1,5 +1,6 @@
 .venv
 .env
+.git
 db.sqlite3
 blog/__pycache__
 blog/__init__.py

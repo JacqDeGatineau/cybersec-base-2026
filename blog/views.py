@@ -40,7 +40,7 @@ def post_new(request):
 def post_edit(request, pk):
     post = get_object_or_404(Post, pk=pk)
     if post.author != request.user:
-        logger.warning('Unauthorized publish attempt on post %s by %s', pk, request.user)
+        logger.warning('Unauthorized edit attempt on post %s by %s', pk, request.user)
         raise PermissionDenied
     if request.method == "POST":
         form = PostForm(request.POST, instance=post)
@@ -65,9 +65,8 @@ def post_search(request):
     query = request.GET.get('q', '')
 
     with connection.cursor() as cursor:
-        #cursor.execute("SELECT id, title, text FROM blog_post WHERE title LIKE %s", [f'%{query}%'])
-        cursor.execute(f"SELECT id, title, text FROM blog_post WHERE title LIKE '%{query}%'")
-
+        #cursor.execute("SELECT id, title, text FROM blog_post WHERE title LIKE %s AND published_date IS NOT NULL", [f'%{query}%'])
+        cursor.execute(f"SELECT id, title, text FROM blog_post WHERE title LIKE '%{query}%' AND published_date IS NOT NULL")
 
         posts = cursor.fetchall()
     return render(request, 'blog/search_results.html', {'posts': posts})
